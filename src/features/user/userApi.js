@@ -1,21 +1,25 @@
-export async function getData(data) {
-  const url = "http://localhost:3001/api/v1/user/login";
-  try {
-    const reponse = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-    if (!reponse.ok) {
-      throw new Error(`Statut de réponse : ${reponse.status}`);
-    }
+import { createAsyncThunk } from "@reduxjs/toolkit";
 
-    const resultat = await reponse.json();
-    console.log(resultat);
-    return resultat;
-  } catch (error) {
-    console.error(error.message);
-  }
-}
+// Connecte l'utilisateur
+export const connectUser = createAsyncThunk(
+  "user/login",
+  async (data, { rejectWithValue }) => {
+    const url = "http://localhost:3001/api/v1/user/login";
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) {
+        return rejectWithValue(`Statut de réponse : ${response.status}`);
+      }
+      const result = await response.json();
+      return result.body.token;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  },
+);

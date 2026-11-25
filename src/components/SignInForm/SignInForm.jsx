@@ -1,18 +1,30 @@
 import { useState } from 'react';
-import { getData } from '../../features/user/userApi.js';
+import { connectUser } from '../../features/user/userApi.js';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router';
 import './SignInForm.css'
 
 export function SignInForm() {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
 
-    function handleForm(e) {
+    const dispatch = useDispatch()
+    const navigate = useNavigate()
+
+    const error = useSelector((state) => state.user.error)
+
+    async function handleForm(e) {
         e.preventDefault()
         const data = {
             email: email,
             password: password
         }
-        getData(data)
+        try {
+            await dispatch(connectUser(data)).unwrap()
+            navigate("/user")
+        } catch {
+            // L'erreur est rangée par le cas rejected et affichée par le <p role="alert"> avec useSelector.
+        }
     }
 
     return (
@@ -31,6 +43,7 @@ export function SignInForm() {
             </div>
 
             <button className="sign-in-button">Sign In</button>
+            {error && <p role="alert">{error}</p>}
         </form>
     )
 }
