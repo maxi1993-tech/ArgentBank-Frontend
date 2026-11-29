@@ -5,18 +5,31 @@
     padding: 5px 20px;
 }
 
+.main-nav-item-container {
+    display: flex;
+    gap: 0.5rem;
+}
+
+button.main-nav-item,
 .main-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-weight: bold;
     color: #2c3e50;
 }
 
-.main-nav a.router-link-exact-active {
-    color: #42b983;
+button.main-nav-item {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .main-nav-item {
     text-decoration: none;
-    margin-right: 0.5rem;
 }
 
 .main-nav-item:hover {
