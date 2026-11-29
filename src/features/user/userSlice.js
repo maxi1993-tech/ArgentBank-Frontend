@@ -1,30 +1,22 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { connectUser } from "./userApi";
+import { connectUser, fetchProfile } from "./userApi";
 
 export const userSlice = createSlice({
   name: "user",
   initialState: {
     token: null,
-    userName: null,
     firstName: null,
     lastName: null,
+    userName: null,
     status: "idle",
     error: null,
   },
   reducers: {
-    sendToken: (state, action) => {
-      state.token = action.payload;
-    },
-    sendUserName: (state, action) => {
-      state.firstName = action.payload.firstName;
-      state.lastName = action.payload.lastName;
-      state.userName = action.payload.userName;
-    },
     sendDeconnected: (state) => {
       state.token = null;
-      state.userName = null;
       state.firstName = null;
       state.lastName = null;
+      state.userName = null;
       state.status = "idle";
       state.error = null;
     },
@@ -46,8 +38,14 @@ export const userSlice = createSlice({
       .addCase(connectUser.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.payload;
+      })
+      // Gestion du profil
+      .addCase(fetchProfile.fulfilled, (state, action) => {
+        state.firstName = action.payload.body.firstName;
+        state.lastName = action.payload.body.lastName;
+        state.userName = action.payload.body.userName;
       });
   },
 });
 
-export const { sendToken, sendUserName, sendDeconnected } = userSlice.actions;
+export const { sendDeconnected } = userSlice.actions;

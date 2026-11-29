@@ -23,3 +23,26 @@ export const connectUser = createAsyncThunk(
     }
   },
 );
+
+// Récupère le profil utilisateur
+export const fetchProfile = createAsyncThunk(
+  "user/profile",
+  async (token, { rejectWithValue }) => {
+    const url = "http://localhost:3001/api/v1/user/profile";
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) {
+        return rejectWithValue(`Statut de réponse : ${response.status}`);
+      }
+      const result = await response.json();
+      return result;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  },
+);
