@@ -30,15 +30,15 @@ export function Nav() {
                 {token ? <>
                     <Link className="main-nav-item" to="/user">
                         <FaUserCircle />
-                        {firstName}
+                        <span>{firstName}</span>
                     </Link>
                     <button className="main-nav-item" onClick={deconnectedUser}>
                         <FaSignOutAlt />
-                        Sign Out
+                        <span>Sign Out</span>
                     </button></> :
                     <Link className="main-nav-item" to="/sign-in">
                         <FaUserCircle />
-                        Sign In
+                        <span>Sign In</span>
                     </Link>
                 }
             </div>
