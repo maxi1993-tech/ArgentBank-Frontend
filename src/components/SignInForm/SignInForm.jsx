@@ -43,7 +43,7 @@ export function SignInForm() {
             </div>
 
             <button className="sign-in-button">Sign In</button>
-            {error && <p role="alert">{error}</p>}
+            {error && <p className="error" role="alert">{error}</p>}
         </form>
     )
 }
