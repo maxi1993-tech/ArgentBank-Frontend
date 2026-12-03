@@ -14,12 +14,19 @@ export const connectUser = createAsyncThunk(
         body: JSON.stringify(data),
       });
       if (!response.ok) {
-        return rejectWithValue(`Statut de réponse : ${response.status}`);
+        if (response.status === 400) {
+          return rejectWithValue("Identifiant incorrect.");
+        }
+        return rejectWithValue(
+          "Impossible de se connecter, veuillez réessayer ultérieurement.",
+        );
       }
       const result = await response.json();
       return result.body.token;
-    } catch (error) {
-      return rejectWithValue(error.message);
+    } catch {
+      return rejectWithValue(
+        "Impossible de se connecter, veuillez réessayer ultérieurement.",
+      );
     }
   },
 );
