@@ -1,15 +1,15 @@
 import { Link, useNavigate } from 'react-router'
 import { FaUserCircle, FaSignOutAlt } from 'react-icons/fa'
 import bankLogo from '../../assets/argentBankLogo.png'
-import { useSelector, useDispatch } from 'react-redux';
-import { sendDeconnected } from '../../features/user/userSlice';
+import { useSelector, useDispatch } from 'react-redux'
+import { sendDeconnected } from '../../features/user/userSlice'
 import './Nav.css'
 
 export function Nav() {
-    const token = useSelector((state) => state.user.token);
-    const firstName = useSelector((state) => state.user.firstName);
+    const token = useSelector((state) => state.user.token)
+    const userName = useSelector((state) => state.user.userName)
     const navigate = useNavigate()
-    const dispatch = useDispatch();
+    const dispatch = useDispatch()
 
     function deconnectedUser() {
         dispatch(sendDeconnected())
@@ -30,7 +30,7 @@ export function Nav() {
                 {token ? <>
                     <Link className="main-nav-item" to="/user">
                         <FaUserCircle />
-                        <span>{firstName}</span>
+                        <span>{userName}</span>
                     </Link>
                     <button className="main-nav-item" onClick={deconnectedUser}>
                         <FaSignOutAlt />

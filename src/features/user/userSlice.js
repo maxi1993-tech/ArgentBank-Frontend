@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { connectUser, fetchProfile } from "./userApi";
+import { connectUser, fetchProfile, editUserName } from "./userApi";
 
 export const userSlice = createSlice({
   name: "user",
@@ -18,6 +18,9 @@ export const userSlice = createSlice({
       state.lastName = null;
       state.userName = null;
       state.status = "idle";
+      state.error = null;
+    },
+    clearError: (state) => {
       state.error = null;
     },
   },
@@ -44,8 +47,20 @@ export const userSlice = createSlice({
         state.firstName = action.payload.body.firstName;
         state.lastName = action.payload.body.lastName;
         state.userName = action.payload.body.userName;
+      })
+      // Gestion du nom utilisateur
+      .addCase(editUserName.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+      })
+      .addCase(editUserName.fulfilled, (state, action) => {
+        state.userName = action.payload.body.userName;
+      })
+      .addCase(editUserName.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.payload;
       });
   },
 });
 
-export const { sendDeconnected } = userSlice.actions;
+export const { sendDeconnected, clearError } = userSlice.actions;

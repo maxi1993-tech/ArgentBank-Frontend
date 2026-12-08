@@ -53,3 +53,33 @@ export const fetchProfile = createAsyncThunk(
     }
   },
 );
+
+// Modifie le nom d'utlisateur
+export const editUserName = createAsyncThunk(
+  "user/edit",
+  async ({ token, userName }, { rejectWithValue }) => {
+    const url = "http://localhost:3001/api/v1/user/profile";
+    try {
+      const response = await fetch(url, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ userName }),
+      });
+      if (!response.ok) {
+        return rejectWithValue(
+          "Impossible d'enregistrer le nom d'utilisateur, veuillez réessayer ultérieurement.",
+        );
+      }
+
+      const result = await response.json();
+      return result;
+    } catch {
+      return rejectWithValue(
+        "Impossible d'enregistrer le nom d'utilisateur, veuillez réessayer ultérieurement.",
+      );
+    }
+  },
+);
