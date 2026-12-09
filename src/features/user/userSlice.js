@@ -8,7 +8,6 @@ export const userSlice = createSlice({
     firstName: null,
     lastName: null,
     userName: null,
-    status: "idle",
     error: null,
   },
   reducers: {
@@ -17,7 +16,6 @@ export const userSlice = createSlice({
       state.firstName = null;
       state.lastName = null;
       state.userName = null;
-      state.status = "idle";
       state.error = null;
     },
     clearError: (state) => {
@@ -29,17 +27,14 @@ export const userSlice = createSlice({
     builder
       // Gestion de l'état pending
       .addCase(connectUser.pending, (state) => {
-        state.status = "loading";
         state.error = null;
       })
       // Gestion de l'état fulfilled
       .addCase(connectUser.fulfilled, (state, action) => {
-        state.status = "succeeded";
         state.token = action.payload;
       })
       // Gestion de l'état rejected
       .addCase(connectUser.rejected, (state, action) => {
-        state.status = "failed";
         state.error = action.payload;
       })
       // Gestion du profil
@@ -50,14 +45,12 @@ export const userSlice = createSlice({
       })
       // Gestion du nom utilisateur
       .addCase(editUserName.pending, (state) => {
-        state.status = "loading";
         state.error = null;
       })
       .addCase(editUserName.fulfilled, (state, action) => {
         state.userName = action.payload.body.userName;
       })
       .addCase(editUserName.rejected, (state, action) => {
-        state.status = "failed";
         state.error = action.payload;
       });
   },
