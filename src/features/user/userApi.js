@@ -54,7 +54,7 @@ export const fetchProfile = createAsyncThunk(
   },
 );
 
-// Modifie le nom d'utlisateur
+// Modifie le nom d'utilisateur
 export const editUserName = createAsyncThunk(
   "user/edit",
   async ({ token, userName }, { rejectWithValue }) => {
