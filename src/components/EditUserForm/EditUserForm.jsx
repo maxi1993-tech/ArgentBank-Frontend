@@ -5,11 +5,9 @@ import { editUserName } from '../../features/user/userApi';
 import { clearError } from '../../features/user/userSlice';
 
 export function EditUserForm({ setIsEditing }) {
-    const { userName, firstName, lastName } = useSelector((state) => state.user);
+    const { userName, firstName, lastName, token, error } = useSelector((state) => state.user);
     const [newUserName, setNewUserName] = useState(userName)
     const [formError, setFormError] = useState("")
-    const token = useSelector((state) => state.user.token)
-    const error = useSelector((state) => state.user.error)
 
     const dispatch = useDispatch()
 
