@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router'
 import { FaUserCircle, FaSignOutAlt } from 'react-icons/fa'
-import bankLogo from '../../assets/argentBankLogo.png'
+import bankLogo from '../../assets/argentBankLogo.webp'
 import { useSelector, useDispatch } from 'react-redux'
 import { sendDeconnected } from '../../features/user/userSlice'
 import './Nav.css'
